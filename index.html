@@ -1,0 +1,193 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASLD Liver Prediction</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>🩺 LiverCare</h2>
+        <p class="menu-title">MAIN MENU</p>
+        <a class="active" href="#dashboard">Dashboard</a>
+        <a href="#patient-form">Add Patient</a>
+        <a href="#records">Patient Records</a>
+        <div class="sidebar-bottom">
+            <p>MASLD Prediction System</p>
+            <small>Academic Mini Project</small>
+        </div>
+    </div>
+
+    <main class="main-content" id="dashboard">
+
+        <header>
+            <div>
+                <h1>MASLD Liver Dashboard</h1>
+                <p>Explainable Machine Learning for Early Liver Disease Prediction</p>
+            </div>
+            <div class="profile">👤 Admin</div>
+        </header>
+
+        <section class="summary">
+            <div class="card blue-card">
+                <h3>Total Patients</h3>
+                <h2 id="totalPatients">0</h2>
+                <p>Patients added</p>
+            </div>
+
+            <div class="card purple-card">
+                <h3>Lower Indicators</h3>
+                <h2 id="safePatients">0</h2>
+                <p>Lower demo risk scores</p>
+            </div>
+
+            <div class="card pink-card">
+                <h3>Higher Indicators</h3>
+                <h2 id="riskPatients">0</h2>
+                <p>Higher demo risk scores</p>
+            </div>
+        </section>
+
+        <section class="form-section" id="patient-form">
+            <h2>Patient Information</h2>
+            <p>Enter the patient's clinical and biochemical details.</p>
+
+            <form id="predictionForm">
+
+                <div class="form-grid">
+
+                    <div class="input-group">
+                        <label>Patient Name</label>
+                        <input type="text" id="name" placeholder="Enter patient name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Age</label>
+                        <input type="number" id="age" min="1" max="120" placeholder="Enter age" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Gender</label>
+                        <select id="gender" required>
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Height (cm)</label>
+                        <input type="number" id="height" min="50" max="250" step="0.1" placeholder="Height" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Weight (kg)</label>
+                        <input type="number" id="weight" min="1" max="500" step="0.1" placeholder="Weight" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Waist Circumference (cm)</label>
+                        <input type="number" id="waist" min="1" max="300" step="0.1" placeholder="Waist" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>ALT (U/L)</label>
+                        <input type="number" id="alt" min="0" step="0.1" placeholder="ALT level" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>AST (U/L)</label>
+                        <input type="number" id="ast" min="0" step="0.1" placeholder="AST level" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>GGT (U/L)</label>
+                        <input type="number" id="ggt" min="0" step="0.1" placeholder="GGT level" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Triglycerides (mg/dL)</label>
+                        <input type="number" id="triglycerides" min="0" step="0.1" placeholder="Triglycerides" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>HDL Cholesterol (mg/dL)</label>
+                        <input type="number" id="hdl" min="0" step="0.1" placeholder="HDL level" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Hypertension</label>
+                        <select id="hypertension" required>
+                            <option value="">Select</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Type 2 Diabetes</label>
+                        <select id="diabetes" required>
+                            <option value="">Select</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="predictBtn">
+                    Predict Demo Risk Score
+                </button>
+
+            </form>
+        </section>
+
+        <section class="result-section" id="resultSection" hidden>
+            <h2>Prediction Result</h2>
+
+            <div class="result-card" id="resultCard">
+                <h3 id="resultTitle"></h3>
+                <div class="percentage" id="resultPercentage">0%</div>
+                <p id="resultMessage"></p>
+                <p id="bmiResult"></p>
+            </div>
+        </section>
+
+        <section class="records-section" id="records">
+            <h2>Patient Records</h2>
+            <p>View all submitted patient details.</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>BMI</th>
+                            <th>Demo Score</th>
+                            <th>Indicator</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="patientTable">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <p>MASLD Liver Prediction | Academic Project 2026-27</p>
+            <small>Educational demonstration only. Not a medical diagnostic tool.</small>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
